@@ -3127,11 +3127,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\GF3Ai\\PAM\\CopaApi\\CopaHAS.csproj",
+      "projectUniqueName": "D:\\PAM-Nickolas_Giulia\\CopaApi\\CopaHAS.csproj",
       "projectName": "CopaHAS",
-      "projectPath": "D:\\GF3Ai\\PAM\\CopaApi\\CopaHAS.csproj",
+      "projectPath": "D:\\PAM-Nickolas_Giulia\\CopaApi\\CopaHAS.csproj",
       "packagesPath": "D:\\NUGET_PACKAGES",
-      "outputPath": "D:\\GF3Ai\\PAM\\CopaApi\\obj\\",
+      "outputPath": "D:\\PAM-Nickolas_Giulia\\CopaApi\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -3622,13 +3622,5 @@
         }
       }
     }
-  },
-  "logs": [
-    {
-      "code": "NU1900",
-      "level": "Warning",
-      "warningLevel": 1,
-      "message": "Error occurred while getting package vulnerability data: Unable to load the service index for source https://api.nuget.org/v3/index.json."
-    }
-  ]
+  }
 }

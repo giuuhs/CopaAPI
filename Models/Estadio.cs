@@ -2,6 +2,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
+using CopaHAS.Models;
 
 namespace CopaApi.Models
 {
@@ -12,5 +13,7 @@ namespace CopaApi.Models
         public string Cidade { get; set; }
         public int Capacidade { get; set; }
 
+        //1:N
+        public List<Jogo> Jogos { get; set; } = new List<Jogo>();
     }
 }
