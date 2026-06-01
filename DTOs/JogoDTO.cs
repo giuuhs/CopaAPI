@@ -1,4 +1,4 @@
-
+//Giulia e Nickolas
 namespace CopaHAS.DTOs
 {
     public class JogoDTO
