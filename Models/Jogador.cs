@@ -16,6 +16,6 @@ namespace CopaHAS.Models
         public string Posicao { get; set; } = string.Empty;
         public int SelecaoId { get; set; } //foreign key
         public StatusJogador Status { get; set; }
-        public int SelecaoIdNavegacao { get; set; } //Navegacao (N:1)
+        public Selecao SelecaoIdNavegacao { get; set; } //Navegacao (N:1)
     }
 }

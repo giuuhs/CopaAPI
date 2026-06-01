@@ -5,6 +5,7 @@ using System.Threading.Tasks;
 using CopaApi.Models;
 using CopaHAS.Models;
 using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.Identity.Client;
 
 namespace CopaHAS.Data
@@ -17,6 +18,10 @@ namespace CopaHAS.Data
         }
         public DbSet<Jogador> TB_JOGADORES { get; set; }
         public DbSet<Estadio> TB_ESTADIO { get; set; }
+        public DbSet<Selecao> TB_SELECOES { get; set; }
+        public DbSet<Tecnico> TB_TECNICO { get; set; }
+        public DbSet<Jogo> TB_JOGOS { get; set; }
+        public DbSet<JogoSelecao> TB_JOGOS_SELECOES { get; set; }
          
 	      
 
@@ -24,7 +29,90 @@ namespace CopaHAS.Data
         {
             modelBuilder.Entity<Jogador>().ToTable("TB_JOGADORES");
             modelBuilder.Entity<Estadio>().ToTable("TB_ESTADIO");
+            modelBuilder.Entity<Selecao>().ToTable("TB_SELECOES");
+            modelBuilder.Entity<Tecnico>().ToTable("TB_TECNICO");
+            modelBuilder.Entity<Jogo>().ToTable("TB_JOGOS");
+            modelBuilder.Entity<JogoSelecao>().ToTable("TB_JOGO_SELECAO");
+            // SELECAO            
+            modelBuilder.Entity<Selecao>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Pais)
+                      .IsRequired()
+                      .HasMaxLength(100);
+                entity.Property(e => e.Pais)
+                      .IsRequired()
+                      .HasMaxLength(100);
+            });
             
+            // JOGADOR (1:N com Selecao)            
+            modelBuilder.Entity<Jogador>(static entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Nome)
+                      //.HasColumnName("Nome_diferente_da_classe_no_banco")
+                      .IsRequired()
+                      .HasMaxLength(100);
+                entity.Property(e => e.Posicao)
+                      .HasMaxLength(50);
+                //entity.Property(e => e.NumeroCamisa)
+                      //.HasColumnName("Nome_outra_coluna_diferente_da_classe_no_banco");
+                entity.HasOne(d => d.SelecaoIdNavegacao)
+                      .WithMany(p => p.Jogadores)
+                      .HasForeignKey(d => d.SelecaoId)
+                      .OnDelete(DeleteBehavior.Cascade);                      
+            });
+
+            // TECNICO (1:1 com Selecao)            
+            modelBuilder.Entity<Tecnico>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Nome)
+                      .IsRequired()
+                      .HasMaxLength(100);
+                entity.HasOne(d => d.SelecaoIdNavegacao)
+                      .WithOne(p => p.Tecnico)
+                      .HasForeignKey<Tecnico>(d => d.SelecaoID)
+                      .OnDelete(DeleteBehavior.Cascade);
+            });
+            
+            // ESTADIO            
+            modelBuilder.Entity<Estadio>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.Nome)
+                      .IsRequired()
+                      .HasMaxLength(150);
+                entity.Property(e => e.Cidade)
+                      .HasMaxLength(100);
+            });
+            
+            // JOGO (1:N com Estadio)            
+            modelBuilder.Entity<Jogo>(entity =>
+            {
+                entity.HasKey(e => e.Id);
+                entity.Property(e => e.DataHora)                      
+                      .IsRequired();
+                //entity.Property(e => e.DataHora)
+                      //.HasColumnName("Nome_outra_coluna_diferente_da_classe_no_banco");
+                entity.HasOne(d => d.EstadioIdNavegacao)
+                      .WithMany(p => p.Jogos)
+                      .HasForeignKey(d => d.EstadioId)
+                      .OnDelete(DeleteBehavior.Restrict);
+            });
+            
+            // JOGO-SELECÕES (N:N)            
+            modelBuilder.Entity<JogoSelecao>(entity =>
+            {
+                entity.HasKey(e => new { e.JogoId, e.SelecaoId });
+                entity.HasOne(d => d.JogoIdNavegacao)
+                      .WithMany(p => p.JogosSelecao)
+                      .HasForeignKey(d => d.JogoId);
+
+                entity.HasOne(d => d.SelecaoIdNavegacao)
+                      .WithMany(p => p.JogosSelecao)
+                      .HasForeignKey(d => d.SelecaoId);
+            });
             
                 
 
@@ -70,6 +158,12 @@ namespace CopaHAS.Data
         }
 
         //Inserir as linhas "new Jogador(){ Id = 1, ..." das lista de jogadores
+
+        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        {
+            optionsBuilder.ConfigureWarnings(warnings => warnings
+                .Ignore(RelationalEventId.PendingModelChangesWarning));
+        }
 
     }
 }

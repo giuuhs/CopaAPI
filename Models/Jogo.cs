@@ -13,7 +13,7 @@ namespace CopaHAS.Models
     {
         public int Id { get; set; }
         public DateTime DataHora {get; set;}
-        public int EstadioID {get; set;} //foreign key
+        public int EstadioId {get; set;} //foreign key
 
         public Estadio EstadioIdNavegacao { get; set; }
 
